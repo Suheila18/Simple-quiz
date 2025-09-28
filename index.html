@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s; }
+        .fade-out { animation: fadeOut 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+    <div id="quiz-container" class="bg-white rounded-xl shadow-lg p-6 w-full max-w-md">
+        <!-- Page 1 - HTML Question -->
+        <div id="page-1" class="quiz-page fade-in">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Simple Quiz</h1>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-700 mb-4">1. What does HTML stand for?</h2>
+                
+                <div class="space-y-3">
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-correct="true">
+                        Hyper Text Markup Language
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        High Text Machine Language
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        Hyperlink Tool Management
+                    </button>
+                </div>
+            </div>
+            
+            <button id="next-btn-1" class="next-btn w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                Next
+            </button>
+        </div>
+        
+        <!-- Page 2 - CSS Question -->
+        <div id="page-2" class="quiz-page hidden">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Simple Quiz</h1>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-700 mb-4">2. Which language is used for styling web pages?</h2>
+                
+                <div class="space-y-3">
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        Python
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-correct="true">
+                        CSS
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        C++
+                    </button>
+                </div>
+            </div>
+            
+            <button id="next-btn-2" class="next-btn w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                Next
+            </button>
+        </div>
+        
+        <!-- Page 3 - JavaScript Question -->
+        <div id="page-3" class="quiz-page hidden">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Simple Quiz</h1>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-700 mb-4">3. JavaScript can be used for?</h2>
+                
+                <div class="space-y-3">
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-correct="true">
+                        Web Development
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        Cooking
+                    </button>
+                    <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        Driving
+                    </button>
+                </div>
+            </div>
+            
+            <button id="next-btn-3" class="next-btn w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                Next
+            </button>
+        </div>
+        
+        <!-- Page 4 - Results -->
+        <div id="page-4" class="quiz-page hidden">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Simple quize</h1>
+            
+            <div class="text-center mb-6">
+                <p id="score-display" class="text-lg font-medium text-green-600 mt-2"></p>
+            </div>
+            
+           
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentPage = 1;
+            let score = 0;
+            let answered = [false, false, false]; // Track if questions are answered
+            
+            // Initialize quiz
+            showPage(currentPage);
+            
+            // Set up event listeners for all quiz options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in the same question
+                    const parent = this.closest('.quiz-page');
+                    parent.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('bg-blue-100', 'border-blue-500');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('bg-blue-100', 'border-blue-500')
+        const pageId = parent.id;
+
+        // Check if answer is correct and update score
+        if (this.getAttribute('data-correct') === 'true') {
+            if (pageId === 'page-1' && !answered[0]) score++;
+            if (pageId === 'page-2' && !answered[1]) score++;
+            if (pageId === 'page-3' && !answered[2]) score++;
+        }
+
+        // Mark question as answered
+        if (pageId === 'page-1') answered[0] = true;
+        if (pageId === 'page-2') answered[1] = true;
+        if (pageId === 'page-3') answered[2] = true;
+    });
+});
+
+            
+            // Set up event listeners for next buttons
+            document.querySelectorAll('.next-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const currentPageId = this.closest('.quiz-page').id;
+                    
+                    // Check if current question is answered
+                    if (currentPageId === 'page-1' && !answered[0]) {
+                        alert('Please select an answer before continuing.');
+                        return;
+                    }
+                    if (currentPageId === 'page-2' && !answered[1]) {
+                        alert('Please select an answer before continuing.');
+                        return;
+                    }
+                    if (currentPageId === 'page-3' && !answered[2]) {
+                        alert('Please select an answer before continuing.');
+                        return;
+                    }
+                    
+                    // Move to next page
+                    if (currentPage < 4) {
+                        currentPage++;
+                        showPage(currentPage);
+                        
+                        // Update score display on results page
+                        if (currentPage === 4) {
+                            document.getElementById('score-display').textContent = 
+                                `Score: ${score} / 3`;
+                        }
+                    }
+                });
+            });
+            
+            // Set up event listener for restart button
+            document.getElementById('restart-btn').addEventListener('click', function() {
+                // Reset quiz state
+                currentPage = 1;
+                score = 0;
+                answered = [false, false, false];
+                
+                // Clear selections
+                document.querySelectorAll('.quiz-option').forEach(option => {
+                    option.classList.remove('bg-blue-100', 'border-blue-500');
+                });
+                
+                // Show first page
+                showPage(currentPage);
+            });
+            
+            // Function to show a specific page with animation
+            function showPage(pageNumber) {
+                // Hide all pages
+                document.querySelectorAll('.quiz-page').forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show the requested page
+                const pageToShow = document.getElementById(`page-${pageNumber}`);
+                pageToShow.classList.remove('hidden');
+                pageToShow.classList.add('fade-in');
+                
+                // Remove animation class after animation completes
+                setTimeout(() => {
+                    pageToShow.classList.remove('fade-in');
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
